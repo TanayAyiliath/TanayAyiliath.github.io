@@ -1,0 +1,10 @@
+.cv-entry{margin-bottom:1.2rem}
+.cv-row{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.cv-row span{color:var(--secondary);white-space:nowrap}
+.cv-sub{font-size:.92em;color:var(--secondary)}
+.cv-entry ul{margin-top:.4rem}
+.cv-plain{list-style:none;padding-left:0}
+.cv-updated{font-size:.9em;color:var(--secondary)}
+details{margin:1rem 0}
+summary{cursor:pointer}
+@media print{.header,.footer,.cv-updated,.top-link{display:none!important}body{font-size:11pt}a{color:inherit;text-decoration:none}}

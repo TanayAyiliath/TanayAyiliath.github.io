@@ -1,0 +1,7 @@
+{{- range . }}
+<div class="cv-entry">
+  <div class="cv-row"><strong>{{ with .link }}<a href="{{ . }}">{{ end }}{{ .title }}{{ with .link }}</a>{{ end }}</strong><span>{{ .when }}</span></div>
+  <div class="cv-row cv-sub"><em>{{ .sub }}</em><span>{{ .where }}</span></div>
+  {{- with .points }}<ul>{{ range . }}<li>{{ . | markdownify }}</li>{{ end }}</ul>{{ end }}
+</div>
+{{- end }}

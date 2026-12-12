@@ -1,0 +1,203 @@
+# Single source for the CV page. Edit here, the CV page updates on the next build.
+# Text fields accept Markdown.
+updated: "11 December 2026"
+
+contact:
+  - label: University email
+    text: Tanay.M.Ayiliath-1@ou.edu
+    url: mailto:Tanay.M.Ayiliath-1@ou.edu
+  - label: Personal email
+    text: tanay.ayiliath@gmail.com
+    url: mailto:tanay.ayiliath@gmail.com
+  - label: LinkedIn
+    text: linkedin.com/in/tanay-ayiliath
+    url: https://www.linkedin.com/in/tanay-ayiliath/
+  - label: GitHub
+    text: github.com/TanayAyiliath
+    url: https://github.com/TanayAyiliath
+  - label: ORCID
+    text: 0009-0005-4471-208X
+    url: https://orcid.org/0009-0005-4471-208X
+  - label: Location
+    text: Norman, Oklahoma, USA
+
+interests: >-
+  Machine learning for the physical sciences, efficient sequence models (transformers,
+  state-space models such as Mamba), particle track reconstruction, astrophysical data
+  analysis, statistical inference and uncertainty quantification.
+
+education:
+  - title: University of Oklahoma
+    where: Norman, OK
+    sub: "Master of Science, Data Science and Analytics | GPA: 3.80/4.00"
+    when: Expected December 2027
+    points:
+      - Thesis research planned for 2027 (advisor and topic to be confirmed).
+      - "Graduate coursework: Intelligent Data Analytics (DSAI 5103), Machine Learning, Artificial Intelligence, Database Management Systems, Algorithm Analysis, Statistical Analysis, Analytics and Metaheuristics."
+  - title: University of Oklahoma
+    where: Norman, OK
+    sub: Bachelor of Science, Astronomy
+    when: 2021 to December 2025
+    points:
+      - "Capstone: accretion rates of young stellar objects (Senior Research Project I and II)."
+      - "Study abroad: OU Arezzo, Italy, Spring 2022."
+  - title: Mahindra United World College India (MUWCI)
+    where: Pune, India
+    sub: "International Baccalaureate Diploma | 37/45"
+    when: 2019 to 2021
+    points:
+      - "Higher Level subjects: Mathematics: Analysis and Approaches, Physics, Psychology."
+
+research:
+  - title: Graduate Researcher, Machine Learning for Particle Track Reconstruction
+    link: /projects/track-reconstruction/
+    where: Norman, OK
+    sub: "Department of Physics and Astronomy, University of Oklahoma | Advisor: Dr. Jackson Burzynski"
+    when: May 2026 to present
+    points:
+      - Reproduced and extended the hepattn MaskFormer transformer model for hit-to-track matching on TrackML-style datasets simulating a muon collider detector environment.
+      - Built a two-tier hit-filter and tracker pipeline. The HitFilter model (4.4M parameters) removed 71% of noise hits (about 56k to 20k hits per event), raising tracking efficiency to 0.927 and purity to 0.951 after 30 epochs on 1,416 training events.
+      - Designed and implemented a bidirectional Mamba encoder (10.07M parameters, 8 layers, dimension 256) as a drop-in replacement for the windowed flash-attention encoder, with linear cost in sequence length and circular wrap-padding for the periodic φ dimension. Validated on 20,000-hit synthetic events at 0.08 s per forward-backward pass.
+      - "Diagnosed and fixed three independent pipeline failures on the OSCER HPC cluster (NVIDIA RTX PRO 6000 Blackwell GPUs): a Matcher multiprocessing deadlock (found through gdb backtrace analysis), DataLoader fork conflicts on parallel filesystems, and NaN values in Hungarian cost matrices. This enabled the first stable 1,000-event training run."
+      - Managed experiment tracking in Comet ML, Slurm job scheduling and pixi/conda environments, with reproducible run records and Git branches.
+  - title: Undergraduate Researcher, Accretion Rate Analysis (Capstone)
+    link: /projects/accretion-rates/
+    where: Norman, OK
+    sub: "Physics and Astronomy, University of Oklahoma | Advisors: Dr. Sean Matt, Dr. Javier Serna Quiñones"
+    when: January 2025 to December 2025
+    points:
+      - "Final paper: \"Tracing Mass Accretion Histories: An Empirical Analysis of Accretion Rate Evolution in Young Stellar Objects\" (15 pages, December 2025)."
+      - Compiled a catalogue of 1,217 low-mass young stellar objects (T Tauri stars) from the Venuti et al. (2024) and Serna et al. (2021) surveys.
+      - Fit an empirical triple power-law model with lmfit for stars up to 2 solar masses. Accretion falls with age and rises with mass, as expected from theory.
+      - Characterised the residual intrinsic scatter as Gaussian with σ = 0.541 dex, attributed to episodic accretion, disk conditions, binarity and turbulent viscosity.
+      - Validated parameter uncertainties with 500-sample bootstrap resampling and residual analysis, then built a Monte Carlo synthetic population of young stars from the fitted model.
+      - Applied Gaussian distribution fitting and Kolmogorov-Smirnov tests to quantify uncertainty and validate model fit.
+      - Engineered automated data cleaning, visualisation and reporting pipelines with Matplotlib and lmfit, producing publication-quality figures and automated PDF reports.
+      - Presented at the undergraduate capstone research symposium.
+
+papers:
+  - "Ayiliath, T. \"Tracing Mass Accretion Histories: An Empirical Analysis of Accretion Rate Evolution in Young Stellar Objects.\" Undergraduate capstone paper, University of Oklahoma, December 2025 (unpublished)."
+  - Machine learning classification of Fermi gamma-ray sources (pulsars vs blazars). 10-minute talk and written report, DSAI 5103 Intelligent Data Analytics, University of Oklahoma, Fall 2026.
+  - Accretion rates of young stellar objects. Undergraduate Capstone Research Symposium, University of Oklahoma, 2025.
+
+projects:
+  - title: Machine Learning Classification of Fermi Gamma-Ray Sources
+    link: /projects/fermi-classification/
+    where: Norman, OK
+    sub: "DSAI 5103 Intelligent Data Analytics final project, University of Oklahoma | Instructor: Dr. Charles Nicholson"
+    when: Fall 2026
+    points:
+      - "Built an end-to-end R pipeline on the Fermi-LAT 4FGL-DR4 catalogue (6,600+ sources: 320 pulsars, 3,933 blazars, 2,423 unassociated) to separate pulsars from blazars, with spectral and variability feature engineering, missing-data flags and PCA."
+      - Compared 6 models (Random Forest, RBF SVM, XGBoost, logistic regression, elastic net, MARS) with nested, repeated cross-validation (outer 5-fold x 3 repeats, inner 3-fold tuning by PR-AUC).
+      - Best model (Random Forest) reached PR-AUC 0.93 against a 0.075 baseline (ROC-AUC 0.99, Brier score 0.017) with well-calibrated probabilities. Its top 100 ranked sources were all true pulsars.
+      - Scored 2,423 unassociated sources with a Mahalanobis out-of-distribution flag. 619 passed a precision-0.80 cut-off as new pulsar candidates for follow-up.
+  - title: Autonomous JetBot Road Following, CNN Transfer Learning
+    link: /projects/jetbot/
+    where: Norman, OK
+    sub: Artificial Intelligence course final project (team of 2), University of Oklahoma
+    when: January 2026 to May 2026
+    points:
+      - Collected and hand-labelled a 494-image dataset of steering targets from the JetBot camera, including off-centre and recovery views so the robot could self-correct.
+      - Trained ResNet18, MobileNetV2 and AlexNet (ImageNet-pretrained) as 2-output regressors in PyTorch, optimised with TensorRT for live inference. ResNet18 gave the most stable laps (fastest about 25 s).
+      - "Wrote a 22-page report with demo videos. [Repository](https://github.com/AI2026-final-project-submission/Team_2)."
+  - title: 3D-Printed Miniature F1 Car, Design Competition
+    where: Abu Dhabi, UAE
+    sub: Yas Marina Circuit F1 Centre
+    when: May 2022 to July 2022
+    points:
+      - Co-team lead, team graphic designer and co-car designer. Modelled the car in AutoCAD, Fusion 360 and Blender, and ran aerodynamic analysis in Flow Design.
+      - Manufactured the car with CAM, CNC machining and 3D printing. Built the team identity, brand and portfolio in Photoshop, Illustrator, InDesign and Canva.
+      - Won Best Portfolio and Best Team Identity. 3rd best team nationally in racing at Yas Marina Circuit.
+
+work:
+  - title: Intern
+    where: Fairfax, VA
+    sub: TEOCO Corporation
+    when: May 2026 to August 2026
+    points:
+      - Supported the transition to AI-based telecom invoice processing in an entry-level support role.
+  - title: Mathematics Tutor, Transformative Tutoring Initiative
+    where: Norman, OK
+    sub: Jeannine Rainbolt College of Education, University of Oklahoma
+    when: August 2025 to December 2025
+    points:
+      - Tutored 3 high school students in Algebra I for 4 hours per week, using performance data to tailor sessions.
+      - Collaborated with faculty to compile and analyse tutoring efficacy data for institutional impact reports.
+      - Completed 60+ hours of training in inclusive pedagogy and evidence-based instructional practice.
+  - title: Receptionist and Operations Intern
+    where: Dubai, UAE
+    sub: The Drum Camp
+    when: Summer 2024
+    points:
+      - Built student retention spreadsheets in Excel and calculated teacher performance metrics.
+      - Automated student reporting by integrating ClassCard with Excel.
+      - Assisted financial planning for a student concert at Hard Rock Cafe Dubai for 100+ students and parents.
+  - title: Data and Operations Intern
+    where: Arezzo, Italy
+    sub: ACB Social Inclusion
+    when: January 2022 to May 2022
+    points:
+      - Maintained and cleaned organisational databases in Excel to improve data integrity.
+      - Supported program delivery for refugee and immigrant services through data-driven decision-making.
+      - Worked in a cross-functional international team and assisted with Hindi, English and Italian translation.
+
+honours:
+  - J. Clarence Karcher Endowed Scholarship in Physics, University of Oklahoma (2025 to 2026)
+  - UWC Davis Scholarship (2021 to 2025)
+  - University of Oklahoma Scholarship (2021 to 2025)
+  - President's Honour Roll, University of Oklahoma (Spring 2022, Fall 2025)
+  - Dean's Honour Roll, University of Oklahoma (Fall 2025)
+  - Honour Roll, University of Oklahoma (Spring 2024, Fall 2024)
+  - Best Portfolio, Best Team Identity and 3rd place nationally, F1 car design competition, Yas Marina Circuit (2022)
+
+certifications:
+  - Google AI Essentials Specialization (November 2024)
+  - "Mathematics for Machine Learning: Linear Algebra, Coursera (November 2025)"
+  - Google Analytics Certification (2026)
+  - The Music of the Beatles (June 2024)
+
+leadership:
+  - Vice President, The United World (TUW), University of Oklahoma (Fall 2023 to Spring 2024). Led logistics, social media, advertising and flyer design for community events, including a large-scale international cultural night.
+  - Member, Artificial Intelligence Organization at OU (OUAI)
+  - Member, Cybersecurity Club, University of Oklahoma
+  - Member, Undergraduate Mathematics Club, University of Oklahoma
+
+skills:
+  - label: Programming languages
+    items: Python, SQL, R, Java, Excel VBA, LaTeX
+  - label: Python libraries
+    items: NumPy, Pandas, SciPy, Matplotlib, Astropy, scikit-learn, TensorFlow, PyTorch, lmfit, mamba-ssm
+  - label: R packages
+    items: ranger, glmnet, e1071, earth, xgboost, ggplot2, FITSio
+  - label: Machine learning
+    items: transformers and attention, MaskFormer, state-space models (Mamba), Hungarian matching, CNNs and transfer learning (ResNet, MobileNet, AlexNet), computer vision, TensorRT, model tuning
+  - label: Statistics
+    items: regression, statistical inference, hypothesis testing, Kolmogorov-Smirnov tests, Gaussian fitting, bootstrap resampling, Monte Carlo simulation, nested cross-validation, PCA, permutation importance, probability calibration, out-of-distribution detection, imbalanced classification, Bayesian analysis, uncertainty quantification, metaheuristics
+  - label: HPC and research tools
+    items: Slurm, OSCER, Linux, gdb, Git, Comet ML, pixi, conda, Docker, Jupyter, VS Code
+  - label: Data and reporting
+    items: data cleaning, data visualisation, automated reporting, Excel, Microsoft Office, Google Analytics
+  - label: Engineering and design
+    items: AutoCAD, Fusion 360, Blender, Flow Design, CAM, CNC machining, 3D printing, Photoshop, Illustrator, InDesign, Canva
+  - label: Teaching
+    items: inclusive pedagogy, evidence-based instruction, data-informed tutoring
+
+languages: English (fluent), Malayalam (semi-fluent), Hindi (semi-fluent), Italian (basic, three semesters of coursework), Arabic (can read script), Chinese (one beginning course).
+
+coursework:
+  - group: "Graduate: Data Science and Analytics"
+    items: Intelligent Data Analytics (DSAI 5103), Machine Learning, Artificial Intelligence, Database Management Systems, Algorithm Analysis, Statistical Analysis, Analytics and Metaheuristics, Essentials of IT and Informatics
+  - group: Physics and Astronomy
+    items: "Introductory Physics I and II for Majors, Intro Physics III: Modern Physics, General Physics for Engineers and Scientists, General Physics Lab II, Physical Mechanics I and II, Introductory Astrophysics, Stars, Galaxies and Cosmology, Senior Research Project I and II (Capstone)"
+  - group: Mathematics
+    items: Differential and Integral Calculus I, II and III, Physical Mathematics I
+  - group: Computing and other sciences
+    items: Introduction to Programming for Non-Programmers, General Chemistry, Scientific Principles of Health and Disease
+  - group: Languages
+    items: Beginning Italian I and II, Intermediate Italian, Beginning Chinese
+  - group: Humanities and social sciences
+    items: "Principles of English Composition, American Federal Government, United States 1865 to Present, History of Science since the 17th Century, Science and Technology in Asian History, Diaspora: Race, Nation, Resistance, Global Perspectives, Italy Through Italian Film, Renaissance Art in Italy"
+  - group: Music
+    items: The Understanding of Music, Music of South Asia, Middle Eastern Music, Beginning Piano Class I
+
+music: Guitar. Coursework in music theory and appreciation, South Asian and Middle Eastern music, and beginning piano. Graphic design.
