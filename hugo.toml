@@ -63,6 +63,10 @@ M.S. Data Science and Analytics (GPA 3.80), University of Oklahoma, expected Dec
     title = "ORCID"
     url = "https://orcid.org/0009-0005-4471-208X"
   [[params.socialIcons]]
+    name = "googlescholar"
+    title = "Google Scholar"
+    url = "https://scholar.google.com/citations?user=Sw8Xpo8AAAAJ"
+  [[params.socialIcons]]
     name = "cv"
     title = "Resume (PDF)"
     url = "/Tanay_Ayiliath_Resume.pdf"

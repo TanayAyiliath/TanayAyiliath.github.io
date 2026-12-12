@@ -12,4 +12,4 @@ Outside research I play guitar and enjoy graphic design.
 ## Contact
 
 - Email: [tanay.ayiliath@gmail.com](mailto:tanay.ayiliath@gmail.com) or [Tanay.M.Ayiliath-1@ou.edu](mailto:Tanay.M.Ayiliath-1@ou.edu)
-- [LinkedIn](https://www.linkedin.com/in/tanay-ayiliath/) · [GitHub](https://github.com/TanayAyiliath) · [ORCID](https://orcid.org/0009-0005-4471-208X)
+- [LinkedIn](https://www.linkedin.com/in/tanay-ayiliath/) · [GitHub](https://github.com/TanayAyiliath) · [ORCID](https://orcid.org/0009-0005-4471-208X) · [Google Scholar](https://scholar.google.com/citations?user=Sw8Xpo8AAAAJ)
