@@ -2,6 +2,8 @@
 
 Placeholder CV website built with [Hugo](https://gohugo.io/) and the [PaperMod](https://github.com/adityatelange/hugo-PaperMod) theme, deployed to GitHub Pages by GitHub Actions.
 
+Link: https://tanayayiliath.github.io/
+
 ## Edit
 
 - **CV:** edit `data/cv.yaml`. The CV page (`content/cv.md`) renders it through `layouts/_shortcodes/cv.html`.
