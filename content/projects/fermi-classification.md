@@ -4,6 +4,7 @@ subtitle: "DSAI 5103 Intelligent Data Analytics final project, University of Okl
 description: "Separating pulsars from blazars in the Fermi-LAT 4FGL-DR4 catalog with six models and nested cross-validation, then ranking unassociated sources as pulsar candidates."
 blurb: "Can catalog spectral and variability measurements separate gamma-ray pulsars from blazars? Six models, nested cross-validation, and a ranked shortlist of unassociated sources."
 when: "Fall 2026"
+thumb: "/img/thumbs/fermi.webp"
 weight: 1
 facts:
   - {k: "Instructor", v: "Dr. Charles Nicholson"}

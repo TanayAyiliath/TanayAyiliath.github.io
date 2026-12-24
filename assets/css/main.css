@@ -47,6 +47,17 @@ main{padding:2.25rem 0 3rem}
 @media (max-width:34rem){.entries a{grid-template-columns:1fr}.entries .when{text-align:left}}
 @media (prefers-reduced-motion:reduce){.entries a{transition:none}}
 
+.entries a.has-thumb{grid-template-columns:8.5rem 1fr auto}
+.entries .thumb{grid-row:1/3;width:8.5rem;height:auto;aspect-ratio:8/5;object-fit:cover;background:#fff;border-radius:2px;align-self:start;margin-top:.2rem;opacity:.92}
+.entries a:hover .thumb{opacity:1}
+.entries a.has-thumb .d{grid-column:2/-1}
+@media (max-width:34rem){.entries a.has-thumb{grid-template-columns:5.5rem 1fr}.entries .thumb{width:5.5rem}.entries a.has-thumb .when{grid-column:2}.entries a.has-thumb .d{grid-column:1/-1}}
+
+.hero{display:grid;grid-template-columns:1fr 17rem;gap:1.5rem;align-items:center;margin-bottom:.5rem}
+.hero-art{width:100%;height:auto}
+.hero-art .stars{fill:var(--muted)}
+@media (max-width:40rem){.hero{grid-template-columns:1fr}.hero-art{max-width:12rem;order:-1}}
+
 /* article pages */
 .meta{color:var(--muted);margin:-.2rem 0 1.2rem}
 .facts{display:grid;grid-template-columns:max-content 1fr;gap:.15rem 1rem;margin:0 0 1.5rem;font-size:.96rem}
@@ -63,6 +74,13 @@ th:first-child,td:first-child{text-align:left}
 thead th{border-bottom:1.5px solid var(--muted)}
 caption{caption-side:top;text-align:left;color:var(--muted);font-size:.92rem;padding-bottom:.3rem}
 .scroll{overflow-x:auto}
+
+.diagram{width:100%;height:auto}
+.diagram text{fill:var(--fg);font:12px var(--sans)}
+.diagram .sub{fill:var(--muted);font-size:10px}
+.diagram .box{fill:var(--panel);stroke:var(--link);stroke-width:1}
+.diagram .arr{stroke:var(--accent);stroke-width:1.3;fill:none;marker-end:url(#ah)}
+.diagram .ah{fill:var(--accent)}
 
 /* publications and CV */
 .pubs{list-style:none;padding:0}

@@ -3,7 +3,7 @@
 {{ .Content }}
 <ul class="entries">
 {{ range .Pages.ByWeight }}
-  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
+  <li><a href="{{ .RelPermalink }}"{{ with .Params.thumb }} class="has-thumb"{{ end }}>{{ with .Params.thumb }}<img class="thumb" src="{{ . | relURL }}" width="360" height="225" loading="lazy" decoding="async" alt="">{{ end }}<span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
 </ul>
 {{ end }}

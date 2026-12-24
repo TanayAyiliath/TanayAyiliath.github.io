@@ -4,6 +4,7 @@ subtitle: "Undergraduate capstone research, University of Oklahoma · January to
 description: "An empirical triple power-law model of how mass accretion onto T Tauri stars changes with age and mass, with bootstrap uncertainties and a synthetic population."
 blurb: "An empirical triple power-law model of how accretion onto young Sun-like stars falls with age and rises with mass, with bootstrap and Monte Carlo checks."
 when: "2025"
+thumb: "/img/thumbs/accretion.webp"
 weight: 2
 aliases: ["/projects/accretion-rates/"]
 facts:

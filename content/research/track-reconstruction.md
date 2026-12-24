@@ -4,6 +4,7 @@ subtitle: "Graduate research, Department of Physics and Astronomy, University of
 description: "Transformer and Mamba models that match detector hits to particle tracks in simulated muon collider events."
 blurb: "Transformer and state-space (Mamba) models that group detector hits into particle tracks for a future muon collider, trained on the OSCER supercomputer."
 when: "May 2026 to present"
+thumb: "/img/thumbs/tracking.webp"
 weight: 1
 aliases: ["/projects/track-reconstruction/"]
 facts:
@@ -19,6 +20,18 @@ A particle detector records tens of thousands of hits in each collision. Track r
 {{< fig src="/img/tracking_toy.webp" w="1212" h="651" >}}The task, shown on a toy event: charged particles curve in a 4 T magnetic field and leave hits on the detector layers, among random noise hits (left). The model must group the hits into tracks (right). Illustration made with simulated toy data, not research results.{{< /fig >}}
 
 ## Methods
+
+<figure>
+<svg class="diagram" viewBox="0 0 640 120" role="img" aria-label="Pipeline: detector hits go to a hit filter, then an encoder (attention or Mamba), then a mask-attention decoder with Hungarian matching, giving tracks">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+<rect class="box" x="5" y="30" width="110" height="56" rx="3"/><text x="60" y="55" text-anchor="middle">Detector hits</text><text class="sub" x="60" y="72" text-anchor="middle">signal + noise</text>
+<rect class="box" x="155" y="30" width="110" height="56" rx="3"/><text x="210" y="55" text-anchor="middle">Hit filter</text><text class="sub" x="210" y="72" text-anchor="middle">drops noise</text>
+<rect class="box" x="305" y="30" width="130" height="56" rx="3"/><text x="370" y="55" text-anchor="middle">Encoder</text><text class="sub" x="370" y="72" text-anchor="middle">attention or Mamba</text>
+<rect class="box" x="475" y="30" width="160" height="56" rx="3"/><text x="555" y="55" text-anchor="middle">Decoder + matching</text><text class="sub" x="555" y="72" text-anchor="middle">hits → tracks</text>
+<path class="arr" d="M117 58H151"/><path class="arr" d="M267 58H301"/><path class="arr" d="M437 58H471"/>
+</svg>
+<figcaption>The two-stage model: a filter removes noise hits, then a MaskFormer-style transformer assigns the remaining hits to tracks.</figcaption>
+</figure>
 
 - **Model.** I forked and extended the hepattn MaskFormer transformer. It embeds each hit, encodes the event with attention over hits sorted by angle, and uses a mask-attention decoder with Hungarian matching to assign hits to track candidates.
 - **Two-stage pipeline.** A hit filter first removes most noise hits, then the tracker groups the hits that remain. This keeps the expensive step small.

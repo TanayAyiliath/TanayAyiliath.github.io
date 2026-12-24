@@ -1,5 +1,7 @@
 {{ define "main" }}
 <section class="intro">
+ <div class="hero">
+ <div>
   <h1>Tanay Ayiliath</h1>
   <p class="role">M.S. student, Data Science and Analytics, University of Oklahoma</p>
   <p class="links">
@@ -8,20 +10,23 @@
     <a href="{{ "Tanay_Ayiliath_Resume.pdf" | relURL }}">Resume (PDF)</a>
     {{ range after 1 site.Params.social }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
   </p>
+ </div>
+ {{ partial "hero-art.html" . }}
+ </div>
   {{ .Content }}
 </section>
 
 <h2>Research</h2>
 <ul class="entries">
 {{ range (where site.RegularPages "Section" "research").ByWeight }}
-  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
+  <li><a href="{{ .RelPermalink }}"{{ with .Params.thumb }} class="has-thumb"{{ end }}>{{ with .Params.thumb }}<img class="thumb" src="{{ . | relURL }}" width="360" height="225" loading="lazy" decoding="async" alt="">{{ end }}<span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
 </ul>
 
 <h2>Projects</h2>
 <ul class="entries">
 {{ range (where site.RegularPages "Section" "projects").ByWeight }}
-  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
+  <li><a href="{{ .RelPermalink }}"{{ with .Params.thumb }} class="has-thumb"{{ end }}>{{ with .Params.thumb }}<img class="thumb" src="{{ . | relURL }}" width="360" height="225" loading="lazy" decoding="async" alt="">{{ end }}<span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
 </ul>
 

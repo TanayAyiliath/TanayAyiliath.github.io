@@ -1,9 +1,10 @@
 """Toy tracking illustration for the website, made with matplotlib.
 
 Run from the repo root:  python figures/make_figures.py
-Output: static/img/tracking_toy.webp. Other figures on the site come from the
+Outputs: static/img/tracking_toy.webp and layouts/_partials/hero-art.html (inline SVG). Other figures on the site come from the
 project repositories (Fermi report and capstone analysis).
 """
+import io, re
 from pathlib import Path
 import numpy as np
 import matplotlib
@@ -83,5 +84,53 @@ def tracking_figure():
     fig.tight_layout(w_pad=0.8)
     save_webp(fig, "tracking_toy")
 
+
+def compact_svg(svg):
+    """Shrink matplotlib SVG: bezier dots become <circle>, numbers rounded, ids and clips dropped."""
+    def dot(m):
+        nums = [float(v) for v in re.findall(r"-?\d+\.?\d*", m.group(1))]
+        xs, ys = nums[0::2], nums[1::2]
+        cx, cy = (max(xs) + min(xs)) / 2, (max(ys) + min(ys)) / 2
+        r = (max(xs) - min(xs)) / 2
+        return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.2f}"{m.group(2)}/>'
+    svg = re.sub(r'<path d="(M [^"]*? C [^"]*? z)"( [^>]*?)?/>', lambda m: dot(m) if m.group(1).count("C") == 8 else m.group(0), svg)
+    svg = re.sub(r'\s(clip-path)="[^"]*"', "", svg)
+    svg = re.sub(r"(\d+\.\d)\d+", r"\1", svg)
+    svg = re.sub(r"<clipPath.*?</clipPath>", "", svg)
+    svg = re.sub(r"<g>(<g>)*", lambda m: m.group(0), svg)
+    return svg
+
+def hero_svg():
+    layers, tracks, hits, noise = toy_event(seed=3)
+    fig, ax = plt.subplots(figsize=(4, 4))
+    fig.patch.set_alpha(0); ax.axis("off")
+    rng = np.random.default_rng(1)
+    sx, sy = rng.uniform(-200, 200, 140), rng.uniform(-200, 200, 140)
+    far = np.hypot(sx, sy) > 186
+    ax.scatter(sx[far], sy[far], s=rng.uniform(0.3, 1.6, far.sum()), c="#aaaaa1", lw=0)
+    draw_layers(ax, layers, "#bbbbb2")
+    ax.set_xlim(-200, 200); ax.set_ylim(-200, 200)
+    ax.scatter(noise[:, 0], noise[:, 1], s=2.5, c="#ccccc3", lw=0, zorder=3)
+    for x, y in tracks:
+        ax.plot(np.r_[x[::10], x[-1]], np.r_[y[::10], y[-1]], color="#8fb4ff", lw=1.3)
+    ax.scatter(hits[:, 0], hits[:, 1], s=13, c="#e05252", lw=0, zorder=3)
+    ax.scatter([0], [0], s=14, c="#ddddd4", lw=0, zorder=4)
+    plt.rcParams["svg.fonttype"] = "none"
+    buf = io.StringIO(); fig.savefig(buf, format="svg", transparent=True); plt.close(fig)
+    svg = buf.getvalue()
+    svg = svg[svg.index("<svg"):]
+    svg = re.sub(r"<metadata>.*?</metadata>", "", svg, flags=re.S)
+    svg = re.sub(r'\s+width="[^"]+"\s+height="[^"]+"', "", svg, count=1)
+    svg = svg.replace("<svg ", '<svg class="hero-art" role="img" aria-label="Simulated particle tracks curving through detector layers in a magnetic field" ', 1)
+    # theme-aware colours
+    for hexc, var in [("#8fb4ff", "var(--link)"), ("#e05252", "var(--accent)"), ("#aaaaa1", "var(--muted)"),
+                      ("#bbbbb2", "var(--line)"), ("#ccccc3", "var(--muted)"), ("#ddddd4", "var(--fg)")]:
+        svg = svg.replace(hexc, var)
+    svg = re.sub(r"\n\s*", "", svg)
+    svg = compact_svg(svg)
+    (ROOT / "layouts" / "_partials" / "hero-art.html").write_text(svg)
+    return len(svg)
+
 if __name__ == "__main__":
     tracking_figure()
+    print("hero svg bytes:", hero_svg())
