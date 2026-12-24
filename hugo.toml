@@ -1,90 +1,55 @@
 baseURL = "https://tanayayiliath.github.io/"
-languageCode = "en-gb"
+locale = "en-GB"
 title = "Tanay Ayiliath"
-theme = "PaperMod"
 enableRobotsTXT = true
-enableEmoji = false
-
-[pagination]
-  pagerSize = 10
+disableKinds = ["taxonomy", "term", "rss"]
 
 [minify]
   minifyOutput = true
-
-[outputs]
-  home = ["HTML"]
-
-[taxonomies]
-  tag = "tags"
 
 [markup.goldmark.renderer]
   unsafe = true
 
 [params]
-  env = "production"
-  description = "Tanay Ayiliath: data science graduate student applying machine learning to astrophysics and particle physics."
   author = "Tanay Ayiliath"
-  defaultTheme = "auto"
-  disableThemeToggle = false
-  mainSections = ["projects"]
-  ShowReadingTime = true
-  ShowBreadCrumbs = false
-  ShowPostNavLinks = false
-  ShowShareButtons = false
-  ShowCodeCopyButtons = false
-  ShowToc = false
-  hideFooter = false
-  disableScrollToTop = true
+  email = "tanay.ayiliath@gmail.com"
+  description = "Tanay Ayiliath: data science graduate student at the University of Oklahoma with an astronomy background, applying machine learning to particle physics and astrophysics."
+  tagline = "Data science graduate student with an astronomy degree, building machine learning for particle physics and astrophysics. Preparing PhD applications for Fall 2028."
 
-  [params.homeInfoParams]
-    Title = "Tanay Ayiliath"
-    Content = """
-Data science graduate student applying machine learning to astrophysics and particle physics.
-
-M.S. Data Science and Analytics (GPA 3.80), University of Oklahoma, expected December 2027. B.S. Astronomy, University of Oklahoma, 2025.
-
-[Full CV](/cv/) · [Download resume (PDF)](/Tanay_Ayiliath_Resume.pdf)
-"""
-
-  [[params.socialIcons]]
-    name = "email"
-    title = "Email"
+  [[params.social]]
+    name = "Email"
     url = "mailto:tanay.ayiliath@gmail.com"
-  [[params.socialIcons]]
-    name = "linkedin"
-    title = "LinkedIn"
-    url = "https://www.linkedin.com/in/tanay-ayiliath/"
-  [[params.socialIcons]]
-    name = "github"
-    title = "GitHub"
+  [[params.social]]
+    name = "GitHub"
     url = "https://github.com/TanayAyiliath"
-  [[params.socialIcons]]
-    name = "orcid"
-    title = "ORCID"
+  [[params.social]]
+    name = "LinkedIn"
+    url = "https://www.linkedin.com/in/tanay-ayiliath/"
+  [[params.social]]
+    name = "ORCID"
     url = "https://orcid.org/0009-0005-4471-208X"
-  [[params.socialIcons]]
-    name = "googlescholar"
-    title = "Google Scholar"
+  [[params.social]]
+    name = "Scholar"
     url = "https://scholar.google.com/citations?user=Sw8Xpo8AAAAJ"
-  [[params.socialIcons]]
-    name = "cv"
-    title = "Resume (PDF)"
-    url = "/Tanay_Ayiliath_Resume.pdf"
 
 [menu]
   [[menu.main]]
-    name = "CV"
-    url = "/cv/"
-    weight = 1
-  [[menu.main]]
     name = "Research"
     url = "/research/"
+    weight = 1
+  [[menu.main]]
+    name = "Publications"
+    url = "/publications/"
     weight = 2
   [[menu.main]]
     name = "Projects"
     url = "/projects/"
     weight = 3
   [[menu.main]]
+    name = "CV"
+    url = "/cv/"
+    weight = 4
+  [[menu.main]]
     name = "About"
     url = "/about/"
-    weight = 4
+    weight = 5

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article>
+  <h1>{{ .Title }}</h1>
+  {{ with .Params.subtitle }}<p class="meta">{{ . }}</p>{{ end }}
+  {{ with .Params.facts }}<dl class="facts">{{ range . }}<dt>{{ .k }}</dt><dd>{{ .v | markdownify }}</dd>{{ end }}</dl>{{ end }}
+  {{ .Content }}
+  {{ with .Params.tags }}<ul class="tags" aria-label="Topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+</article>
+{{ end }}

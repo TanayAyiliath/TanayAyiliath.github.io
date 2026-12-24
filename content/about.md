@@ -1,15 +1,15 @@
 ---
 title: "About"
-description: "About Tanay Ayiliath"
-hidemeta: true
+description: "About Tanay Ayiliath."
 ---
-I am a graduate student in Data Science and Analytics at the University of Oklahoma, with a B.S. in Astronomy from the same university. I build machine learning and statistical models for physics and astronomy data, and I am preparing for PhD study.
+I'm a graduate student in Data Science and Analytics at the University of Oklahoma, and I hold a B.S. in Astronomy from the same university. I came to data science through astronomy: fitting models to noisy catalogues taught me that the error bars matter as much as the answer. Now I bring that habit to machine learning for particle physics.
 
-Before OU I completed the International Baccalaureate at Mahindra United World College India, and I spent a semester studying and working in Arezzo, Italy. I speak English, Malayalam and Hindi, and some Italian.
+Before OU I completed the International Baccalaureate at Mahindra United World College India. I spent a semester studying and working with refugee services in Arezzo, Italy. I grew up between India and the UAE and speak English, Hindi, some Malayalam and a little Italian.
 
-Outside research I play guitar and enjoy graphic design.
+Away from research I play guitar, study music from South Asia and the Middle East, and do graphic design. I once co-led a team that designed and 3D-printed a miniature F1 car, which won Best Portfolio and Best Team Identity at Yas Marina Circuit.
 
 ## Contact
 
-- Email: [tanay.ayiliath@gmail.com](mailto:tanay.ayiliath@gmail.com) or [Tanay.M.Ayiliath-1@ou.edu](mailto:Tanay.M.Ayiliath-1@ou.edu)
-- [LinkedIn](https://www.linkedin.com/in/tanay-ayiliath/) · [GitHub](https://github.com/TanayAyiliath) · [ORCID](https://orcid.org/0009-0005-4471-208X) · [Google Scholar](https://scholar.google.com/citations?user=Sw8Xpo8AAAAJ)
+The best way to reach me is email: [tanay.ayiliath@gmail.com](mailto:tanay.ayiliath@gmail.com) or [Tanay.M.Ayiliath-1@ou.edu](mailto:Tanay.M.Ayiliath-1@ou.edu).
+
+[GitHub](https://github.com/TanayAyiliath) · [LinkedIn](https://www.linkedin.com/in/tanay-ayiliath/) · [ORCID](https://orcid.org/0009-0005-4471-208X) · [Google Scholar](https://scholar.google.com/citations?user=Sw8Xpo8AAAAJ)

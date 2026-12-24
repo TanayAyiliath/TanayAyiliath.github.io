@@ -1,0 +1,4 @@
+<footer class="site-foot"><div class="wrap wide">
+<span>© {{ now.Year }} Tanay Ayiliath · Norman, Oklahoma</span>
+<span>{{ range $i, $s := site.Params.social }}{{ if $i }} · {{ end }}<a href="{{ $s.url | relURL }}">{{ $s.name }}</a>{{ end }}</span>
+</div></footer>

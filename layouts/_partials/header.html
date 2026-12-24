@@ -1,0 +1,9 @@
+<header class="site-head"><div class="wrap wide">
+<a class="brand" href="{{ "/" | relURL }}">Tanay<span>.</span>Ayiliath</a>
+<nav aria-label="Main"><ul>
+{{- $cur := . }}
+{{- range site.Menus.main }}
+<li><a href="{{ .URL | relURL }}"{{ if or ($cur.IsMenuCurrent "main" .) ($cur.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+{{- end }}
+</ul></nav>
+</div></header>

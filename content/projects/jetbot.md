@@ -1,8 +1,9 @@
 ---
 title: "Autonomous JetBot road following"
 date: 2026-05-01
-weight: 4
 summary: "CNN transfer learning that steers a small robot around a track from its camera. Artificial Intelligence course project, team of 2, spring 2026."
+blurb: "A small robot that steers itself round a track from its camera, using CNN transfer learning and TensorRT."
+weight: 2
 tags: ["machine learning", "computer vision", "PyTorch", "robotics"]
 ---
 **Course:** Artificial Intelligence, University of Oklahoma (team of 2) · **Dates:** January to May 2026 · **Tools:** PyTorch, TensorRT, PIL, NVIDIA JetBot · [Repository](https://github.com/AI2026-final-project-submission/Team_2)
@@ -14,4 +15,4 @@ tags: ["machine learning", "computer vision", "PyTorch", "robotics"]
 
 ## Results
 
-ResNet18 had the lowest validation loss and the most stable laps, fastest about 25 s. MobileNetV2 was lighter but finished only about half its laps. AlexNet served as a baseline and did not finish reliably. Results are written up in a 22-page report with demo videos.
+ResNet18 gave the lowest validation loss and the most stable laps. MobileNetV2 was lighter but less reliable, and AlexNet served as a baseline. The work is written up in a 22-page report with demo videos.

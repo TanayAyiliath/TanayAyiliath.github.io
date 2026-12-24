@@ -1,52 +1,46 @@
-{{- /* Renders the full CV from data/cv.yaml */ -}}
 {{- $cv := hugo.Data.cv -}}
-<p class="cv-updated">Last updated {{ $cv.updated }} · <a href="/Tanay_Ayiliath_Resume.pdf">Download one-page resume (PDF)</a></p>
+<p class="meta">Last updated {{ $cv.updated }} · <a href="{{ "Tanay_Ayiliath_Resume.pdf" | relURL }}">One-page resume (PDF)</a> · Print this page for a paper copy.</p>
 
 <h2 id="contact">Contact</h2>
-<ul class="cv-plain">{{ range $cv.contact }}<li><strong>{{ .label }}:</strong> {{ with .url }}<a href="{{ . }}">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</li>{{ end }}</ul>
+<ul class="plain">{{ range $cv.contact }}<li><strong>{{ .label }}:</strong> {{ with .url }}<a href="{{ . }}">{{ end }}{{ .text }}{{ with .url }}</a>{{ end }}</li>{{ end }}</ul>
 
-<h2 id="interests">Research Interests</h2>
+<h2 id="interests">Research interests</h2>
 <p>{{ $cv.interests }}</p>
 
 <h2 id="education">Education</h2>
 {{ partial "cv-entries.html" $cv.education }}
 
-<h2 id="research">Research Experience</h2>
+<h2 id="research">Research experience</h2>
 {{ partial "cv-entries.html" $cv.research }}
 
-<h2 id="papers">Papers and Presentations</h2>
-<ul>{{ range $cv.papers }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
+<h2 id="publications">Publications and presentations</h2>
+{{ partial "pubs.html" (dict "items" (where $cv.publications "show" true)) }}
 
 <h2 id="projects">Projects</h2>
 {{ partial "cv-entries.html" $cv.projects }}
 
-<h2 id="work">Work Experience</h2>
+<h2 id="work">Work experience</h2>
 {{ partial "cv-entries.html" $cv.work }}
 
-<h2 id="honours">Honours, Awards and Scholarships</h2>
+<h2 id="honours">Honours, awards and scholarships</h2>
 <ul>{{ range $cv.honours }}<li>{{ . }}</li>{{ end }}</ul>
 
-<h2 id="certifications">Certifications and Online Courses</h2>
+<h2 id="certifications">Certifications and online courses</h2>
 <ul>{{ range $cv.certifications }}<li>{{ . }}</li>{{ end }}</ul>
 
-<h2 id="leadership">Leadership and Activities</h2>
+<h2 id="leadership">Leadership and activities</h2>
 <ul>{{ range $cv.leadership }}<li>{{ . }}</li>{{ end }}</ul>
 
 <h2 id="skills">Skills</h2>
-<ul class="cv-plain">{{ range $cv.skills }}<li><strong>{{ .label }}:</strong> {{ .items }}</li>{{ end }}</ul>
+<ul class="plain">{{ range $cv.skills }}<li><strong>{{ .label }}:</strong> {{ .items }}</li>{{ end }}</ul>
 
 <h2 id="languages">Languages</h2>
 <p>{{ $cv.languages }}</p>
 
-<details>
-<summary><strong>Full coursework</strong></summary>
-<ul class="cv-plain">{{ range $cv.coursework }}<li><strong>{{ .group }}:</strong> {{ .items }}</li>{{ end }}</ul>
+<details><summary>Full coursework</summary>
+<ul class="plain">{{ range $cv.coursework }}<li><strong>{{ .group }}:</strong> {{ .items }}</li>{{ end }}</ul>
 </details>
-
-<details>
-<summary><strong>Music and interests</strong></summary>
-<p>{{ $cv.music }}</p>
-</details>
+<details><summary>Music and interests</summary><p>{{ $cv.music }}</p></details>
 
 <h2 id="references">References</h2>
 <p>Available on request.</p>

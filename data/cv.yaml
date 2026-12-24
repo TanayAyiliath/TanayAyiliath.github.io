@@ -1,6 +1,6 @@
 # Single source for the CV page. Edit here, the CV page updates on the next build.
 # Text fields accept Markdown.
-updated: "11 December 2026"
+updated: "24 December 2026"
 
 contact:
   - label: University email
@@ -53,18 +53,20 @@ education:
 
 research:
   - title: Graduate Researcher, Machine Learning for Particle Track Reconstruction
-    link: /projects/track-reconstruction/
+    link: /research/track-reconstruction/
     where: Norman, OK
     sub: "Department of Physics and Astronomy, University of Oklahoma | Advisor: Dr. Jackson Burzynski"
     when: May 2026 to present
     points:
-      - Reproduced and extended the hepattn MaskFormer transformer model for hit-to-track matching on TrackML-style datasets simulating a muon collider detector environment.
-      - Built a two-tier hit-filter and tracker pipeline. The HitFilter model (4.4M parameters) removed 71% of noise hits (about 56k to 20k hits per event), raising tracking efficiency to 0.927 and purity to 0.951 after 30 epochs on 1,416 training events.
-      - Designed and implemented a bidirectional Mamba encoder (10.07M parameters, 8 layers, dimension 256) as a drop-in replacement for the windowed flash-attention encoder, with linear cost in sequence length and circular wrap-padding for the periodic φ dimension. Validated on 20,000-hit synthetic events at 0.08 s per forward-backward pass.
-      - "Diagnosed and fixed three independent pipeline failures on the OSCER HPC cluster (NVIDIA RTX PRO 6000 Blackwell GPUs): a Matcher multiprocessing deadlock (found through gdb backtrace analysis), DataLoader fork conflicts on parallel filesystems, and NaN values in Hungarian cost matrices. This enabled the first stable 1,000-event training run."
-      - Managed experiment tracking in Comet ML, Slurm job scheduling and pixi/conda environments, with reproducible run records and Git branches.
+      - Forked and extended the hepattn MaskFormer transformer (angle-sorted encoder, mask-attention decoder, Hungarian matching) for hit-to-track matching on TrackML-style simulated muon collider detector data.
+      - "Built a two-stage pipeline in which a hit filter removes noise hits before tracking. Re-scored the attention baseline with full metrics: tracking efficiency 0.932, fake rate 0.033 (354 validation events)."
+      - Traced hit-filter training failures to corrupt input values overflowing 16-bit floats, and fixed them with an input clip and bf16 training. The filter now keeps 99.3% of real hits at 93.7% noise rejection.
+      - Designed and implemented a bidirectional Mamba encoder as a drop-in replacement for the windowed flash-attention encoder, with circular wrap-padding for the periodic angle coordinate.
+      - Designed a controlled multi-seed comparison of attention and Mamba encoders with multi-GPU training (ongoing).
+      - "Diagnosed and fixed pipeline failures on the OSCER HPC cluster (NVIDIA RTX PRO 6000 Blackwell GPUs): matcher multiprocessing deadlocks (gdb backtraces), DataLoader fork-after-threads deadlocks and NaN matching costs. Added stall watchdogs and resume-from-checkpoint."
+      - Managed experiments with Comet ML, Slurm, pixi/conda and Git, and documented the work in a project report and a comparison report.
   - title: Undergraduate Researcher, Accretion Rate Analysis (Capstone)
-    link: /projects/accretion-rates/
+    link: /research/accretion-rates/
     where: Norman, OK
     sub: "Physics and Astronomy, University of Oklahoma | Advisors: Dr. Sean Matt, Dr. Javier Serna Quiñones"
     when: January 2025 to December 2025
@@ -78,10 +80,31 @@ research:
       - Engineered automated data cleaning, visualisation and reporting pipelines with Matplotlib and lmfit, producing publication-quality figures and automated PDF reports.
       - Presented at the undergraduate capstone research symposium.
 
-papers:
-  - "Ayiliath, T. \"Tracing Mass Accretion Histories: An Empirical Analysis of Accretion Rate Evolution in Young Stellar Objects.\" Undergraduate capstone paper, University of Oklahoma, December 2025 (unpublished)."
-  - Machine learning classification of Fermi gamma-ray sources (pulsars vs blazars). 10-minute talk and written report, DSAI 5103 Intelligent Data Analytics, University of Oklahoma, Fall 2026.
-  - Accretion rates of young stellar objects. Undergraduate Capstone Research Symposium, University of Oklahoma, 2025.
+# Publications. kind: paper | talk. show: false hides an item everywhere.
+publications:
+  - kind: paper
+    show: true
+    authors: "Serna, J., et al. (incl. **Ayiliath, T.**)"
+    title: "TESSExtractor: A web-based interactive tool for light-curve visualisation and period estimation using TESS full-frame images"
+    url: https://arxiv.org/abs/2608.25113
+    venue: "arXiv:2608.25113. Submitted to RAS Techniques and Instruments, 2026."
+  - kind: paper
+    show: true
+    authors: "**Ayiliath, T.**"
+    title: "Tracing Mass Accretion Histories: An Empirical Analysis of Accretion Rate Evolution in Young Stellar Objects"
+    url: /research/accretion-rates/
+    venue: "Undergraduate capstone paper, University of Oklahoma, December 2025 (unpublished)."
+  - kind: talk
+    show: true
+    authors: "**Ayiliath, T.**"
+    title: "Machine learning classification of Fermi gamma-ray sources"
+    url: /projects/fermi-classification/
+    venue: "Talk and written report, DSAI 5103 Intelligent Data Analytics, University of Oklahoma, Fall 2026."
+  - kind: talk
+    show: true
+    authors: "**Ayiliath, T.**"
+    title: "Accretion rates of young stellar objects"
+    venue: "Undergraduate Capstone Research Symposium, University of Oklahoma, 2025."
 
 projects:
   - title: Machine Learning Classification of Fermi Gamma-Ray Sources
@@ -90,7 +113,7 @@ projects:
     sub: "DSAI 5103 Intelligent Data Analytics final project, University of Oklahoma | Instructor: Dr. Charles Nicholson"
     when: Fall 2026
     points:
-      - "Built an end-to-end R pipeline on the Fermi-LAT 4FGL-DR4 catalogue (6,600+ sources: 320 pulsars, 3,933 blazars, 2,423 unassociated) to separate pulsars from blazars, with spectral and variability feature engineering, missing-data flags and PCA."
+      - "Built an end-to-end R pipeline on the Fermi-LAT 4FGL-DR4 catalogue (320 pulsars, 3,933 blazars, 2,423 unassociated sources) to separate pulsars from blazars, with spectral and variability feature engineering, missing-data flags and PCA."
       - Compared 6 models (Random Forest, RBF SVM, XGBoost, logistic regression, elastic net, MARS) with nested, repeated cross-validation (outer 5-fold x 3 repeats, inner 3-fold tuning by PR-AUC).
       - Best model (Random Forest) reached PR-AUC 0.93 against a 0.075 baseline (ROC-AUC 0.99, Brier score 0.017) with well-calibrated probabilities. Its top 100 ranked sources were all true pulsars.
       - Scored 2,423 unassociated sources with a Mahalanobis out-of-distribution flag. 619 passed a precision-0.80 cut-off as new pulsar candidates for follow-up.
@@ -101,7 +124,7 @@ projects:
     when: January 2026 to May 2026
     points:
       - Collected and hand-labelled a 494-image dataset of steering targets from the JetBot camera, including off-centre and recovery views so the robot could self-correct.
-      - Trained ResNet18, MobileNetV2 and AlexNet (ImageNet-pretrained) as 2-output regressors in PyTorch, optimised with TensorRT for live inference. ResNet18 gave the most stable laps (fastest about 25 s).
+      - Trained ResNet18, MobileNetV2 and AlexNet (ImageNet-pretrained) as 2-output regressors in PyTorch, optimised with TensorRT for live inference. ResNet18 gave the most stable laps.
       - "Wrote a 22-page report with demo videos. [Repository](https://github.com/AI2026-final-project-submission/Team_2)."
   - title: 3D-Printed Miniature F1 Car, Design Competition
     where: Abu Dhabi, UAE
@@ -185,7 +208,7 @@ skills:
   - label: Teaching
     items: inclusive pedagogy, evidence-based instruction, data-informed tutoring
 
-languages: English (fluent), Malayalam (semi-fluent), Hindi (semi-fluent), Italian (basic, three semesters of coursework), Arabic (can read script), Chinese (one beginning course).
+languages: "English (native), Hindi (B1, reading C2), Malayalam (A1 to A2), Italian (A1). Can read Arabic script."
 
 coursework:
   - group: "Graduate: Data Science and Analytics"

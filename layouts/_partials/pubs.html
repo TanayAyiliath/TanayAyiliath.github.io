@@ -1,0 +1,8 @@
+<ul class="pubs">
+{{ range .items }}
+<li>
+  <div>{{ .authors | markdownify }}{{ if not (strings.HasSuffix .authors ".**") }}.{{ end }} {{ if .url }}<a href="{{ .url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}.</div>
+  <div class="venue">{{ .venue | markdownify }}</div>
+</li>
+{{ end }}
+</ul>
