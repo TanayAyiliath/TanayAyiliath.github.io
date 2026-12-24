@@ -1,14 +1,9 @@
 {{ define "main" }}
 <h1>{{ .Title }}</h1>
 {{ .Content }}
-<div class="cards">
+<ul class="entries">
 {{ range .Pages.ByWeight }}
-  <a class="card" href="{{ .RelPermalink }}">
-    {{ with .Params.stat }}<span class="stat">{{ .value }} <small>{{ .label }}</small></span>{{ end }}
-    <h3>{{ .Title }}</h3>
-    <p>{{ .Params.blurb }}</p>
-    {{ with .Params.tags }}<ul class="tags">{{ range first 4 . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-  </a>
+  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
-</div>
+</ul>
 {{ end }}

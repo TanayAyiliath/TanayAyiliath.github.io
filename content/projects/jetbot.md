@@ -1,8 +1,9 @@
 ---
-title: "Autonomous JetBot road following"
+title: "Autonomous JetBot road following with CNN transfer learning"
 date: 2026-05-01
 summary: "CNN transfer learning that steers a small robot around a track from its camera. Artificial Intelligence course project, team of 2, spring 2026."
 blurb: "A small robot that steers itself round a track from its camera, using CNN transfer learning and TensorRT."
+when: "Spring 2026"
 weight: 2
 tags: ["machine learning", "computer vision", "PyTorch", "robotics"]
 ---

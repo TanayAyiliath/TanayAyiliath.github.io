@@ -2,8 +2,8 @@
 title: "Machine learning for particle track reconstruction"
 subtitle: "Graduate research, Department of Physics and Astronomy, University of Oklahoma · May 2026 to present"
 description: "Transformer and Mamba models that match detector hits to particle tracks in simulated muon collider events."
-blurb: "Transformer and Mamba models that link detector hits into particle tracks for a future muon collider, trained on the OSCER supercomputer."
-stat: {value: "0.932", label: "tracking efficiency (baseline)"}
+blurb: "Transformer and state-space (Mamba) models that group detector hits into particle tracks for a future muon collider, trained on the OSCER supercomputer."
+when: "May 2026 to present"
 weight: 1
 aliases: ["/projects/track-reconstruction/"]
 facts:
@@ -16,10 +16,7 @@ tags: ["particle physics", "deep learning", "transformers", "Mamba", "HPC"]
 
 A particle detector records tens of thousands of hits in each collision. Track reconstruction joins those hits into the curved paths of individual particles. At a future muon collider, background from the beams adds huge numbers of noise hits, which makes the job slow and error-prone for classical methods.
 
-<figure>
-<img src="/img/tracking_toy.webp" width="1212" height="651" loading="lazy" decoding="async" alt="Two panels of a circular detector cross-section: on the left, scattered hits on seven layers including noise; on the right, the same hits joined into curved tracks, with noise hits in grey.">
-<figcaption>The task, shown on a toy event: charged particles curve in a 4 T magnetic field and leave hits on the detector layers, among random noise hits (left). The model must group the hits into tracks (right). Illustration made with simulated toy data, not research results.</figcaption>
-</figure>
+{{< fig src="/img/tracking_toy.webp" w="1212" h="651" >}}The task, shown on a toy event: charged particles curve in a 4 T magnetic field and leave hits on the detector layers, among random noise hits (left). The model must group the hits into tracks (right). Illustration made with simulated toy data, not research results.{{< /fig >}}
 
 ## Methods
 

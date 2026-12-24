@@ -1,45 +1,31 @@
 {{ define "main" }}
-<section class="hero">
-  <div>
-    <p class="kicker">Astrophysics · Particle physics · Machine learning</p>
-    <h1>Tanay Ayiliath</h1>
-    <p class="lead">{{ site.Params.tagline }}</p>
-    <div class="btns">
-      <a class="btn primary" href="{{ "cv/" | relURL }}">Full CV</a>
-      <a class="btn" href="{{ "Tanay_Ayiliath_Resume.pdf" | relURL }}">Resume (PDF)</a>
-      <a class="btn" href="mailto:{{ site.Params.email }}">Email</a>
-    </div>
-  </div>
-  {{ partial "hero-art.html" . }}
+<section class="intro">
+  <h1>Tanay Ayiliath</h1>
+  <p class="role">M.S. student, Data Science and Analytics, University of Oklahoma</p>
+  <p class="links">
+    <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a>
+    <a href="{{ "cv/" | relURL }}">CV</a>
+    <a href="{{ "Tanay_Ayiliath_Resume.pdf" | relURL }}">Resume (PDF)</a>
+    {{ range after 1 site.Params.social }}<a href="{{ .url }}">{{ .name }}</a>{{ end }}
+  </p>
+  {{ .Content }}
 </section>
 
-<div class="now">
-  {{ .Content }}
-</div>
-
 <h2>Research</h2>
-<div class="cards">
+<ul class="entries">
 {{ range (where site.RegularPages "Section" "research").ByWeight }}
-  <a class="card" href="{{ .RelPermalink }}">
-    {{ with .Params.stat }}<span class="stat">{{ .value }} <small>{{ .label }}</small></span>{{ end }}
-    <h3>{{ .Title }}</h3>
-    <p>{{ .Params.blurb }}</p>
-  </a>
+  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
-</div>
+</ul>
 
-<h2>Selected projects</h2>
-<div class="cards">
-{{ range first 3 (where site.RegularPages "Section" "projects").ByWeight }}
-  <a class="card" href="{{ .RelPermalink }}">
-    {{ with .Params.stat }}<span class="stat">{{ .value }} <small>{{ .label }}</small></span>{{ end }}
-    <h3>{{ .Title }}</h3>
-    <p>{{ .Params.blurb }}</p>
-  </a>
+<h2>Projects</h2>
+<ul class="entries">
+{{ range (where site.RegularPages "Section" "projects").ByWeight }}
+  <li><a href="{{ .RelPermalink }}"><span class="t">{{ .Title }}</span><span class="when">{{ .Params.when }}</span><span class="d">{{ .Params.blurb }}</span></a></li>
 {{ end }}
-</div>
+</ul>
 
 <h2>Publications</h2>
-{{ partial "pubs.html" (dict "items" (first 2 (where hugo.Data.cv.publications "show" true))) }}
-<p><a href="{{ "publications/" | relURL }}">All publications and talks →</a></p>
+{{ partial "pubs.html" (dict "items" (where (where hugo.Data.cv.publications "show" true) "kind" "paper")) }}
+<p><a href="{{ "publications/" | relURL }}">Publications and talks</a></p>
 {{ end }}
